@@ -1,0 +1,54 @@
+/**
+ * js/api.js - Funções de integração com o Backend (Node.js/MongoDB).
+ * * NOTA: Esta função é um esboço. A implementação real requer 
+ * um servidor Node.js/Express configurado para receber o FormData e 
+ * lidar com o upload de arquivos.
+ */
+
+const BACKEND_URL = 'https://sua-api-node-mongodb.com/api/cadastro'; 
+// Use http://localhost:3000/api/cadastro durante o desenvolvimento local
+
+/**
+ * Envia os dados do condutor para o servidor.
+ * @param {FormData} formData - Objeto FormData contendo todos os campos e arquivos.
+ * @returns {Promise<Object>} Promessa que resolve com um objeto de resposta do servidor.
+ */
+async function enviarDadosCondutor(formData) {
+    console.log("Tentando enviar dados para:", BACKEND_URL);
+    
+    // Simulação do envio de dados
+    if (BACKEND_URL.includes('sua-api-node-mongodb.com')) {
+        // SIMULAÇÃO: Se não for a URL real, simula um sucesso/falha
+        return new Promise(resolve => {
+            setTimeout(() => {
+                // Simula a resposta do servidor Node.js
+                // Para simular um erro, descomente a linha abaixo e comente o sucesso
+                // resolve({ sucesso: false, mensagem: "CPF já cadastrado em nossa base." });
+                resolve({ sucesso: true, mensagem: "Dados recebidos e processados." });
+            }, 2000); // Simula 2 segundos de latência de rede
+        });
+    }
+
+    // CÓDIGO REAL DE ENVIO (Descomente quando tiver seu backend Node.js configurado)
+    /*
+    try {
+        const resposta = await fetch(BACKEND_URL, {
+            method: 'POST',
+            body: formData, // O FormData cuida do header 'Content-Type: multipart/form-data'
+        });
+
+        if (!resposta.ok) {
+            // Se o status HTTP for 4xx ou 5xx
+            const erroData = await resposta.json();
+            return { sucesso: false, mensagem: erroData.mensagem || "Erro desconhecido do servidor." };
+        }
+
+        const data = await resposta.json();
+        return { sucesso: true, mensagem: "Cadastro realizado com sucesso!", data };
+
+    } catch (erro) {
+        console.error('Erro de rede durante o envio:', erro);
+        throw new Error('Falha na comunicação com o servidor. Verifique a conexão.');
+    }
+    */
+}

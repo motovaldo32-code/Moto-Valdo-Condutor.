@@ -1,0 +1,114 @@
+// ===================================
+// 1. REGISTRO DO SERVICE WORKER (PWA)
+// ===================================
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' })
+            .then(registration => {
+                console.log('Service Worker registrado com sucesso:', registration.scope);
+            })
+            .catch(error => {
+                console.log('Falha no registro do Service Worker:', error);
+            });
+    });
+}
+
+// ===================================
+// 2. LÓGICA DO FORMULÁRIO DE CADASTRO
+// ===================================
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('cadastroForm');
+    const btnCadastrar = document.getElementById('btnCadastrar');
+    const msgErro = document.getElementById('mensagemErro');
+    const msgSucesso = document.getElementById('mensagemSucesso');
+
+    // Função para exibir mensagens
+    function exibirMensagem(elemento, mensagem, tipo) {
+        msgErro.style.display = 'none';
+        msgSucesso.style.display = 'none';
+        
+        elemento.textContent = mensagem;
+        elemento.style.display = 'block';
+        
+        // Esconde a mensagem após 5 segundos
+        setTimeout(() => {
+            elemento.style.display = 'none';
+        }, 5000);
+    }
+
+    // Função de validação simples
+    function validarFormulario() {
+        const cpfInput = document.getElementById('cpf');
+        const cnhCategoria = document.getElementById('cnhCategoria').value;
+        const arquivos = [
+            document.getElementById('fotoCNHFrente').files.length,
+            document.getElementById('fotoCNHVerso').files.length,
+            document.getElementById('fotoMoto').files.length
+        ];
+
+        // 1. Validação de Categoria (A ou AB é obrigatório para condutor)
+        if (cnhCategoria !== 'A' && cnhCategoria !== 'AB') {
+            exibirMensagem(msgErro, "A Categoria da CNH deve ser 'A' ou 'AB' para cadastro de condutor.", 'erro');
+            return false;
+        }
+
+        // 2. Validação de Arquivos
+        if (arquivos.some(count => count === 0)) {
+            exibirMensagem(msgErro, "Por favor, anexe todos os documentos solicitados (Fotos da CNH e da Moto).", 'erro');
+            return false;
+        }
+        
+        // 3. Validação de CPF (Apenas um exemplo básico de formato)
+        const cpfRegex = /^\d{3}\.\d{3}\.\d{3}-\d{2}$/;
+        if (!cpfRegex.test(cpfInput.value)) {
+            exibirMensagem(msgErro, "O CPF deve estar no formato 000.000.000-00.", 'erro');
+            return false;
+        }
+
+
+        // Se todas as validações de frontend passarem:
+        return true;
+    }
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        if (!validarFormulario()) {
+            return; // Interrompe se a validação falhar
+        }
+
+        // Desabilita o botão para evitar cliques múltiplos
+        btnCadastrar.disabled = true;
+        btnCadastrar.textContent = 'Enviando...';
+        msgErro.style.display = 'none';
+
+
+        // Cria um objeto FormData para enviar os dados, incluindo arquivos
+        const formData = new FormData(form);
+
+        // Adiciona dados que não são de input (se necessário, mas já estão no form)
+        // Exemplo: formData.append('direcao_contato', '93991814834');
+
+        // CHAMA FUNÇÃO DE INTEGRAÇÃO COM BACKEND (api.js)
+        enviarDadosCondutor(formData)
+            .then(resposta => {
+                if (resposta.sucesso) {
+                    exibirMensagem(msgSucesso, "✅ Cadastro enviado com sucesso! Aguarde a análise e aprovação.", 'sucesso');
+                    form.reset(); // Limpa o formulário após o sucesso
+                } else {
+                    // O backend retornou um erro específico (ex: CPF já cadastrado)
+                    exibirMensagem(msgErro, "Erro no envio: " + resposta.mensagem, 'erro');
+                }
+            })
+            .catch(erro => {
+                // Erro de rede ou servidor
+                console.error('Erro de conexão/servidor:', erro);
+                exibirMensagem(msgErro, "❌ Falha ao conectar com o servidor. Tente novamente mais tarde.", 'erro');
+            })
+            .finally(() => {
+                btnCadastrar.disabled = false;
+                btnCadastrar.textContent = 'Cadastrar Condutor';
+            });
+    });
+
+});

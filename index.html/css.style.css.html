@@ -1,0 +1,183 @@
+/* Definições Globais e Cores */
+:root {
+    --cor-primaria: #FFD700; /* Dourado/Amarelo do Moto Valdo */
+    --cor-secundaria: #333333; /* Cor de texto principal */
+    --cor-fundo: #f4f4f4;
+    --cor-borda: #ccc;
+    --cor-sucesso: #28a745;
+    --cor-erro: #dc3545;
+}
+
+/* Reset Básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-secundaria);
+    line-height: 1.6;
+}
+
+/* Header */
+.header {
+    background-color: var(--cor-primaria);
+    color: var(--cor-secundaria);
+    padding: 15px 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header .logo {
+    width: 50px;
+    height: 50px;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.header h1 {
+    display: inline;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+/* Container Principal */
+.container {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Formulário e Fieldset */
+.form-cadastro fieldset {
+    border: 1px solid var(--cor-borda);
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 5px;
+}
+
+.form-cadastro legend {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    padding: 0 10px;
+}
+
+/* Grupos de Input */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.input-group input[type="text"],
+.input-group input[type="date"],
+.input-group input[type="tel"],
+.input-group input[type="file"],
+.input-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: var(--cor-primaria);
+    outline: none;
+}
+
+.input-group small {
+    display: block;
+    margin-top: 5px;
+    color: #6c757d;
+    font-size: 0.8em;
+}
+
+/* Botão de Cadastro */
+#btnCadastrar {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-secundaria);
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, opacity 0.3s;
+    margin-top: 10px;
+}
+
+#btnCadastrar:hover {
+    background-color: #e6c500; /* Tom mais escuro */
+}
+
+#btnCadastrar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mensagens de Feedback */
+.mensagem {
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: 600;
+    display: none; /* Esconder por padrão */
+}
+
+.sucesso {
+    background-color: #d4edda;
+    color: var(--cor-sucesso);
+    border: 1px solid #c3e6cb;
+}
+
+.erro {
+    background-color: #f8d7da;
+    color: var(--cor-erro);
+    border: 1px solid #f5c6cb;
+}
+
+/* Informações de Contato/Endereço */
+.info-contato {
+    margin-top: 30px;
+    padding: 15px;
+    background-color: #fffbe6;
+    border: 1px solid #ffeeba;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.info-contato h2 {
+    font-size: 1em;
+    margin-bottom: 8px;
+    color: #856404;
+}
+
+.info-contato p {
+    font-size: 0.9em;
+    margin: 3px 0;
+}
+
+/* Responsividade (Ajustes para telas menores) */
+@media (max-width: 600px) {
+    .container {
+        margin: 10px;
+        padding: 15px;
+    }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Moto Valdo Condutor - Cadastro</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFD700"> <link rel="apple-touch-icon" href="assets/Aple-touch-icon.png"> 
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/Favicon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/Favicon2.png">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+          integrity="sha256-p4NxAoJBT+B6v7nK4iS19wIW3Gln/xR5dW0l8rU+138="
+          crossorigin=""/>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <img src="assets/Cor.png" alt="Logo Moto Valdo Condutor" class="logo">
+        <h1>Cadastro de Condutor</h1>
+    </header>
+
+    <main class="container">
+        <form id="cadastroForm" class="form-cadastro">
+            <fieldset>
+                <legend>Dados Pessoais</legend>
+                <div class="input-group">
+                    <label for="nomeCompleto">Nome Completo</label>
+                    <input type="text" id="nomeCompleto" required placeholder="Seu nome, como na CNH">
+                </div>
+                <div class="input-group">
+                    <label for="cpf">CPF</label>
+                    <input type="text" id="cpf" required placeholder="000.000.000-00" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}">
+                </div>
+                <div class="input-group">
+                    <label for="dataNascimento">Data de Nascimento</label>
+                    <input type="date" id="dataNascimento" required>
+                </div>
+                <div class="input-group">
+                    <label for="telefone">WhatsApp (Para Painel Administrativo)</label>
+                    <input type="tel" id="telefone" required value="93 9 9181-4834" placeholder="(93) 99181-4834" disabled>
+                    <small>Este é o número de contato da Direção Geral Valdo Santos.</small>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Dados da Moto e CNH</legend>
+                <div class="input-group">
+                    <label for="modeloMoto">Modelo da Moto</label>
+                    <input type="text" id="modeloMoto" required placeholder="Ex: Honda Pop 110i">
+                </div>
+                <div class="input-group">
+                    <label for="placaMoto">Placa da Moto</label>
+                    <input type="text" id="placaMoto" required placeholder="AAA-0000 ou AAA0A00" maxlength="7">
+                </div>
+                <div class="input-group">
+                    <label for="cnhNumero">Número da CNH</label>
+                    <input type="text" id="cnhNumero" required placeholder="Registro da CNH">
+                </div>
+                <div class="input-group">
+                    <label for="cnhCategoria">Categoria da CNH</label>
+                    <select id="cnhCategoria" required>
+                        <option value="">Selecione</option>
+                        <option value="A">A (Moto)</option>
+                        <option value="AB">AB (Carro e Moto)</option>
+                        <option value="outra">Outra (Não Condutor)</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Documentos (Anexos)</legend>
+                <div class="input-group">
+                    <label for="fotoCNHFrente">Foto da CNH (Frente)</label>
+                    <input type="file" id="fotoCNHFrente" accept="image/*" required>
+                </div>
+                <div class="input-group">
+                    <label for="fotoCNHVerso">Foto da CNH (Verso)</label>
+                    <input type="file" id="fotoCNHVerso" accept="image/*" required>
+                </div>
+                <div class="input-group">
+                    <label for="fotoMoto">Foto da Moto (Com a Placa visível)</label>
+                    <input type="file" id="fotoMoto" accept="image/*" required>
+                </div>
+            </fieldset>
+            
+            <section class="info-contato">
+                <h2>Informações da Direção Geral</h2>
+                <p><strong>Endereço:</strong> Av. Pajuçara, 341, Pajuçara, Monte Alegre - Pará.</p>
+                <p><strong>Direção:</strong> Valdo Santos</p>
+            </section>
+
+            <button type="submit" id="btnCadastrar">Cadastrar Condutor</button>
+        </form>
+
+        <p id="mensagemErro" class="mensagem erro"></p>
+        <p id="mensagemSucesso" class="mensagem sucesso"></p>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20n65z9EAYk+XbBf/K6k/z0dYfJk/f/u3aP+9F0Ld7P="
+            crossorigin=""></script>
+    <script src="js/app.js"></script>
+    <script src="js/api.js"></script> <script src="js/map.js"></script> </body>
+</html>

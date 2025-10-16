@@ -1,0 +1,65 @@
+/**
+ * js/map.js - Funções para integração com Leaflet/OpenStreetMap.
+ * * Este esboço pode ser expandido para:
+ * 1. Mostrar a localização atual do condutor.
+ * 2. Visualizar as rotas das corridas.
+ * 3. Acompanhar outros motoristas próximos (requer backend).
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Verifica se o elemento do mapa existe antes de inicializar
+    // (Pode-se adicionar um div #mapa no index.html para visualização)
+    // if (document.getElementById('mapa')) {
+    //     inicializarMapa();
+    // }
+    
+    // A função de geolocalização é importante para o PWA
+    obterLocalizacaoAtual();
+});
+
+let map;
+
+function inicializarMapa() {
+    // Coordenadas de Monte Alegre - PA (aproximadas)
+    const monteAlegreCoords = [-2.0227, -54.0672]; 
+
+    // Cria o mapa e define a visualização para Monte Alegre
+    map = L.map('mapa').setView(monteAlegreCoords, 13); // 13 é o nível de zoom
+
+    // Adiciona o OpenStreetMap como camada base
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    // Exemplo de marcador no endereço da Direção Geral
+    const enderecoSede = [-2.0227, -54.0672]; // Substitua pelas coordenadas exatas da Av. Pajuçara, 341
+    L.marker(enderecoSede).addTo(map)
+        .bindPopup("<b>Moto Valdo Direção Geral</b><br>Av. Pajuçara, 341.")
+        .openPopup();
+}
+
+function obterLocalizacaoAtual() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+                console.log(`Localização do Condutor: Lat ${lat}, Lon ${lon}`);
+                
+                // Futuramente, envie esta localização para o seu backend via api.js
+                // Ex: api.enviarLocalizacao(lat, lon);
+            },
+            (error) => {
+                console.error("Erro na geolocalização:", error.message);
+                // Exibir mensagem ao usuário: "Permita a geolocalização para receber corridas."
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 5000,
+                maximumAge: 0
+            }
+        );
+    } else {
+        console.warn("Geolocalização não é suportada por este navegador.");
+    }
+}
